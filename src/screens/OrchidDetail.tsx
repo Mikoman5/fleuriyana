@@ -29,7 +29,9 @@ function CareCard({ orchid }: { orchid: Orchid }) {
   const today = useToday();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const short = (key: string) => formatDate(dateKeyToDate(key), { day: 'numeric', month: 'short' });
+  // Non-breaking spaces keep a date on one line ("11 окт.", never "11 / окт.").
+  const short = (key: string) =>
+    formatDate(dateKeyToDate(key), { day: 'numeric', month: 'short' }).replace(/\s/g, ' ');
 
   async function run(action: () => Promise<unknown>) {
     setBusy(true);

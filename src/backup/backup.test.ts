@@ -57,7 +57,7 @@ describe('backup round trip', () => {
     await seed();
     const before = await snapshot();
     const { blob, fileName, summary } = await createBackup();
-    expect(fileName).toMatch(/^orchids-backup-\d{4}-\d{2}-\d{2}\.zip$/);
+    expect(fileName).toMatch(/^fleuriyana-backup-\d{4}-\d{2}-\d{2}\.zip$/);
     expect(summary).toMatchObject({ orchids: 2, photos: 3, careEvents: 4, blooms: 2 });
 
     await clearAll();

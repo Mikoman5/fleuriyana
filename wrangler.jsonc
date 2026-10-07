@@ -1,0 +1,12 @@
+{
+  // Test website for Yana: the built app (dist/) served as static files on Cloudflare.
+  // No server code. Deploy with `npm run deploy`. The Android app does not use this.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fleuriyana",
+  "compatibility_date": "2026-09-30",
+  "assets": {
+    "directory": "./dist",
+    // Hash-based routes (#/orchids…) always load index.html; unknown paths do too.
+    "not_found_handling": "single-page-application"
+  }
+}

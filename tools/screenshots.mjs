@@ -61,7 +61,7 @@ await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
 for (const s of SHOTS) {
-  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: s.scheme }] });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: s.scheme }] });
   await send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 14) Mobile', acceptLanguage: s.lang });
   await send('Emulation.setLocaleOverride', { locale: s.lang === 'ru' ? 'ru-RU' : 'en-US' }).catch(() => {});
   // Fresh start for each shot: no saved language/theme, so the device settings above decide.

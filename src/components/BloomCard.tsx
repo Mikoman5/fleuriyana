@@ -41,12 +41,13 @@ export function BloomCard({ orchid }: { orchid: Orchid }) {
   const [deleting, setDeleting] = useState(false);
 
   // The year only when it isn't this year: "Oct 7" vs "Dec 19, 2025".
+  // Non-breaking spaces keep a date on one line ("2 сент. 2025 г." never splits).
   const fmt = (d: DateKey) =>
     formatDate(dateKeyToDate(d), {
       day: 'numeric',
       month: 'short',
       ...(d.slice(0, 4) === today.slice(0, 4) ? {} : { year: 'numeric' }),
-    });
+    }).replace(/\s/g, ' ');
   const open = blooms?.find((b) => b.endDate === null);
   const past = blooms?.filter((b) => b.endDate !== null) ?? [];
   const facts = (b: Bloom, end: DateKey) =>

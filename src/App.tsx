@@ -1,5 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { BottomNav } from './components/BottomNav';
+import { NativeBackButton } from './native/NativeBackButton';
 import { ReminderSync } from './reminders/ReminderSync';
 import { AddOrchid } from './screens/AddOrchid';
 import { Care } from './screens/Care';
@@ -37,6 +38,7 @@ export function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ReminderSync />
+      <NativeBackButton />
     </div>
   );
 }

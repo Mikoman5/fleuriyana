@@ -6,10 +6,16 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router';
 import { App } from './App';
 import { I18nProvider } from './i18n/I18nProvider';
+import { WithIntro } from './intro/WithIntro';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { applyInitialTheme } from './theme/theme';
+import { seedSamplesOnFirstVisit } from '@sample';
 
 applyInitialTheme();
+
+// Test website only (a no-op in every other build): fill an empty app with the sample
+// orchids on the first visit.
+void seedSamplesOnFirstVisit().catch(() => {});
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element in index.html');
@@ -21,7 +27,9 @@ createRoot(root).render(
     <ThemeProvider>
       <I18nProvider>
         <HashRouter>
-          <App />
+          <WithIntro>
+            <App />
+          </WithIntro>
         </HashRouter>
       </I18nProvider>
     </ThemeProvider>

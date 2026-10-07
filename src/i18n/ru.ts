@@ -1,7 +1,8 @@
 import type { Messages } from './i18n';
 
 export const ru: Messages = {
-  'app.name': 'Orchids for Yana',
+  'app.name': 'Fleuriyana',
+  'intro.skip': 'Пропустить',
 
   'nav.home': 'Главная',
   'nav.orchids': 'Орхидеи',
@@ -220,6 +221,7 @@ export const ru: Messages = {
   'backup.reading': 'Проверяем файл…',
   'backup.restoring': 'Восстанавливаем…',
   'backup.restored': 'Копия восстановлена.',
+  'backup.notSaved': 'Копия не сохранена.',
   'backup.count.photos': { one: '{count} фото', few: '{count} фото', many: '{count} фото', other: '{count} фото' },
   'backup.count.care': {
     one: '{count} запись ухода',
@@ -230,12 +232,21 @@ export const ru: Messages = {
   'confirm.restore.title': 'Восстановить эту копию?',
   'confirm.restore.text': 'Копия от {date}: {orchids}, {photos}, {care}, {blooms}. Всё, что сейчас есть в приложении, будет заменено.',
   'confirm.restore.ok': 'Восстановить',
-  'error.backup.notBackup': 'Этот файл не является копией Orchids for Yana. Ничего не изменено.',
+  'error.backup.notBackup': 'Этот файл не является копией Fleuriyana. Ничего не изменено.',
   'error.backup.newerVersion': 'Эта копия сделана более новой версией приложения. Сначала обновите приложение. Ничего не изменено.',
   'error.backup.damaged': 'Файл копии повреждён, восстановить его нельзя. Ничего не изменено.',
   'error.backup.readFailed': 'Не удалось прочитать файл. Ничего не изменено.',
   'error.backup.failed': 'Что-то пошло не так. Ничего не изменено.',
   'error.backup.exportFailed': 'Не удалось создать копию. Попробуйте ещё раз.',
+
+  'samples.title': 'Примеры орхидей',
+  'samples.hint': 'В этой тестовой версии есть примеры орхидей, чтобы на каждом экране было что посмотреть. Их удаление не затрагивает ваши собственные орхидеи.',
+  'samples.remove': 'Удалить примеры',
+  'samples.add': 'Добавить примеры',
+  'samples.removed': 'Примеры удалены.',
+  'samples.added': 'Примеры добавлены.',
+  'confirm.samples.title': 'Удалить примеры орхидей?',
+  'confirm.samples.text': 'Удаляются только примеры — с их фото и историей. Ваши орхидеи останутся.',
 
   'journal.title': 'Дневник',
   'journal.subtitle': 'Все события, сначала новые',

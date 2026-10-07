@@ -22,6 +22,7 @@ import {
 } from '../data/types';
 import { useI18n } from '../i18n/context';
 import { processImage } from '../lib/images';
+import { useBackHandler } from '../native/backButton';
 
 type Slot = PhotoSlot & { key: string };
 
@@ -123,6 +124,10 @@ export function OrchidForm({ title, initial, initialPhotoIds, onSave, onDone, on
   }
 
   const requestClose = () => (dirty && !saving ? setConfirmDiscard(true) : onClose());
+  // Android Back behaves like the ✕ button: asks before throwing away changes.
+  useBackHandler(() => {
+    if (!saving) requestClose();
+  });
 
   return (
     <main className="form-screen">
@@ -189,7 +194,7 @@ export function OrchidForm({ title, initial, initialPhotoIds, onSave, onDone, on
                   {slot.kind === 'existing' ? (
                     <PhotoImage photoId={slot.id} size="thumb" alt="" className="fill" iconSize={24} />
                   ) : (
-                    <BlobImage blob={slot.photo.thumb} alt="" className="photo fill" />
+                    <BlobImage blob={slot.photo.thumb} cacheKey={slot.key} alt="" className="photo fill" />
                   )}
                   {index === 0 ? (
                     <span className="cover-badge">{t('form.cover')}</span>

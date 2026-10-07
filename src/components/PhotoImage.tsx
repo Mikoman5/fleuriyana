@@ -20,5 +20,12 @@ export function PhotoImage({ photoId, size, alt, className = '', iconSize = 48 }
       </div>
     );
   }
-  return <BlobImage blob={size === 'thumb' ? photo.thumb : photo.full} alt={alt} className={`photo ${className}`} />;
+  return (
+    <BlobImage
+      blob={size === 'thumb' ? photo.thumb : photo.full}
+      cacheKey={`${photo.id}:${size}`}
+      alt={alt}
+      className={`photo ${className}`}
+    />
+  );
 }

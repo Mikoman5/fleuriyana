@@ -31,7 +31,13 @@ describe('syncReminders', () => {
     const at = new Date(2026, 9, 8, 9);
     await syncReminders([{ id: 20261008, date: '2026-10-08', at, water: 2, fertilize: 0 }], () => ({ title: 'T', body: 'B' }));
     expect(fake.pending.map((p) => p.id).sort((a, b) => a - b)).toEqual([42, 20261008]);
-    expect(fake.pending.find((p) => p.id === 20261008)).toMatchObject({ title: 'T', body: 'B', schedule: { at } });
+    expect(fake.pending.find((p) => p.id === 20261008)).toMatchObject({
+      title: 'T',
+      body: 'B',
+      schedule: { at, allowWhileIdle: true },
+      // Never exact: exact would pop Android's alarm settings and needs a restricted permission.
+      isExactNotification: false,
+    });
   });
 
   it('reports failure instead of throwing when notifications are unavailable', async () => {
@@ -55,7 +61,7 @@ describe('reminders on the More screen', () => {
     expect(await screen.findByLabelText('Remind me at')).toHaveValue('09:00');
     expect(screen.getByText(/Next reminder: .* — 2 orchids need water/)).toBeInTheDocument();
     await waitFor(() => expect(fake.pending.length).toBeGreaterThan(0));
-    expect(fake.pending[0]).toMatchObject({ title: 'Orchids for Yana', body: '2 orchids need water' });
+    expect(fake.pending[0]).toMatchObject({ title: 'Fleuriyana', body: '2 orchids need water' });
     expect(readReminderSettings().enabled).toBe(true);
   });
 

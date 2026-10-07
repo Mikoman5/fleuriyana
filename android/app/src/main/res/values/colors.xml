@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch screen background; matches the intro video green. -->
+    <color name="splash_background">#213A26</color>
+    <!-- App theme colours (violet / raspberry) instead of the template blue. -->
+    <color name="colorPrimary">#5B2380</color>
+    <color name="colorPrimaryDark">#3E1858</color>
+    <color name="colorAccent">#C2185B</color>
+</resources>

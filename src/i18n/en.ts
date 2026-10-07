@@ -1,7 +1,8 @@
 export type PluralForms = { one: string; few?: string; many?: string; other: string };
 
 export const en = {
-  'app.name': 'Orchids for Yana',
+  'app.name': 'Fleuriyana',
+  'intro.skip': 'Skip',
 
   'nav.home': 'Home',
   'nav.orchids': 'Orchids',
@@ -190,17 +191,27 @@ export const en = {
   'backup.reading': 'Checking the file…',
   'backup.restoring': 'Restoring…',
   'backup.restored': 'Backup restored.',
+  'backup.notSaved': 'The backup wasn’t saved.',
   'backup.count.photos': { one: '{count} photo', other: '{count} photos' },
   'backup.count.care': { one: '{count} care entry', other: '{count} care entries' },
   'confirm.restore.title': 'Restore this backup?',
   'confirm.restore.text': 'Backup from {date}: {orchids}, {photos}, {care}, {blooms}. Everything currently in the app will be replaced.',
   'confirm.restore.ok': 'Restore',
-  'error.backup.notBackup': 'This file isn’t an Orchids for Yana backup. Nothing was changed.',
+  'error.backup.notBackup': 'This file isn’t a Fleuriyana backup. Nothing was changed.',
   'error.backup.newerVersion': 'This backup was made by a newer version of the app. Update the app first. Nothing was changed.',
   'error.backup.damaged': 'This backup file is damaged and can’t be restored. Nothing was changed.',
   'error.backup.readFailed': 'Couldn’t read that file. Nothing was changed.',
   'error.backup.failed': 'Something went wrong. Nothing was changed.',
   'error.backup.exportFailed': 'Couldn’t create the backup. Please try again.',
+
+  'samples.title': 'Sample orchids',
+  'samples.hint': 'This test version comes with example orchids so every screen has something to show. Removing them never touches your own orchids.',
+  'samples.remove': 'Remove sample orchids',
+  'samples.add': 'Add sample orchids',
+  'samples.removed': 'Sample orchids removed.',
+  'samples.added': 'Sample orchids added.',
+  'confirm.samples.title': 'Remove the sample orchids?',
+  'confirm.samples.text': 'Only the examples are deleted, with their photos and history. Your own orchids stay.',
 
   'journal.title': 'Journal',
   'journal.subtitle': 'Everything that happened, newest first',

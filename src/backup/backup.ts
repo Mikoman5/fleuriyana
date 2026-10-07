@@ -62,7 +62,7 @@ export async function createBackup(database: OrchidDB = db): Promise<{ blob: Blo
   const zipped = zipSync(files, { level: 6 });
   return {
     blob: blobFactory.make(zipped, 'application/zip'),
-    fileName: `orchids-backup-${toDateKey(now)}.zip`,
+    fileName: `fleuriyana-backup-${toDateKey(now)}.zip`,
     summary: summarize(data),
   };
 }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useBackHandler } from '../native/backButton';
 
 type Props = {
   title: string;
@@ -21,6 +22,9 @@ const FOCUSABLE = 'input, select, textarea, button, a[href], [tabindex]:not([tab
 export function FormDialog({ title, submitLabel, cancelLabel, busy, onSubmit, onCancel, children }: Props) {
   const titleId = useId();
   const ref = useRef<HTMLFormElement>(null);
+  useBackHandler(() => {
+    if (!busy) onCancel();
+  });
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;

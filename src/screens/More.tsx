@@ -1,6 +1,7 @@
 import { version } from '../../package.json';
 import { BackupCard } from '../components/BackupCard';
 import { RemindersCard } from '../components/RemindersCard';
+import { SampleCard } from '@sample';
 import { useI18n } from '../i18n/context';
 import { LANGS, LANG_NAMES } from '../i18n/i18n';
 import { useTheme } from '../theme/context';
@@ -21,6 +22,13 @@ export function More() {
       <header>
         <h1 className="title">{t('more.title')}</h1>
       </header>
+
+      {SampleCard && (
+        <section className="home-section" aria-labelledby="samples-heading">
+          <h2 id="samples-heading" className="day-title">{t('samples.title')}</h2>
+          <SampleCard />
+        </section>
+      )}
 
       <section className="home-section" aria-labelledby="reminders-heading">
         <h2 id="reminders-heading" className="day-title">{t('reminders.title')}</h2>

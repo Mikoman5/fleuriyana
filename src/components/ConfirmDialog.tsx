@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { useBackHandler } from '../native/backButton';
 
 type Props = {
   open: boolean;
@@ -22,6 +23,9 @@ export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel, da
   const textId = useId();
   const cancelRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
+  useBackHandler(() => {
+    if (!busy) onCancel();
+  }, open);
 
   useEffect(() => {
     if (!open) return;

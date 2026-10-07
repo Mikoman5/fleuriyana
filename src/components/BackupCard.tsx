@@ -1,6 +1,6 @@
 import { useRef, useState, useSyncExternalStore, type ChangeEvent } from 'react';
 import { createBackup, readBackup, restoreBackup, type ParsedBackup } from '../backup/backup';
-import { downloadBlob } from '../backup/download';
+import { saveBackupFile } from '../backup/download';
 import { BackupError } from '../backup/format';
 import type { StringKey } from '../i18n/i18n';
 import { useI18n } from '../i18n/context';
@@ -37,7 +37,10 @@ export function BackupCard() {
     setStatus({ kind: 'busy', text: t('backup.exporting') });
     try {
       const { blob, fileName } = await createBackup();
-      downloadBlob(blob, fileName);
+      if (!(await saveBackupFile(blob, fileName, t('app.name')))) {
+        setStatus({ kind: 'ok', text: t('backup.notSaved') });
+        return;
+      }
       writeSetting(LAST_BACKUP_KEY, toDateKey(new Date()));
       listeners.forEach((l) => l());
       setStatus({ kind: 'ok', text: t('backup.saved', { file: fileName }) });
@@ -99,7 +102,9 @@ export function BackupCard() {
       <input
         ref={fileRef}
         type="file"
-        accept=".zip,application/zip"
+        // Android's picker filters by MIME type, and Drive/email often label a zip as one
+        // of the others — list them all so the backup isn't greyed out.
+        accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream"
         className="visually-hidden"
         tabIndex={-1}
         aria-hidden="true"

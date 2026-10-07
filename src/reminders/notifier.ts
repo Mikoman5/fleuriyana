@@ -46,6 +46,10 @@ export async function syncReminders(
         id: r.id,
         ...text(r),
         schedule: { at: r.at, allowWhileIdle: true },
+        // A daily reminder doesn't need minute-exact timing. Exact (the plugin default) would
+        // open Android's "Alarms & reminders" settings on every reschedule when not granted,
+        // and the app doesn't request that restricted permission at all.
+        isExactNotification: false,
         extra: { route: REMINDER_ROUTE },
       })),
     });

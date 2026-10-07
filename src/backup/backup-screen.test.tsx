@@ -7,8 +7,12 @@ import { emptyOrchidInput } from '../data/types';
 import { fakePhoto, renderApp } from '../test-utils';
 
 const saved: { blob: Blob; name: string }[] = [];
+let shareAnswer = true;
 vi.mock('./download', () => ({
-  downloadBlob: (blob: Blob, name: string) => void saved.push({ blob, name }),
+  saveBackupFile: async (blob: Blob, name: string) => {
+    if (shareAnswer) saved.push({ blob, name });
+    return shareAnswer;
+  },
 }));
 
 const fileInput = () => document.querySelector<HTMLInputElement>('input[type="file"][accept*="zip"]')!;
@@ -24,7 +28,8 @@ describe('backup on the More screen', () => {
 
     expect(await screen.findByText('No backup yet')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Back up now' }));
-    expect(await screen.findByRole('status')).toHaveTextContent(/^Saved orchids-backup-\d{4}-\d{2}-\d{2}\.zip$/);
+    // Wait for the final message, not just the status line ("Preparing…" comes first).
+    expect(await screen.findByText(/^Saved fleuriyana-backup-\d{4}-\d{2}-\d{2}\.zip$/)).toHaveAttribute('role', 'status');
     expect(screen.getByText(/^Last backup: /)).toBeInTheDocument();
     expect(saved).toHaveLength(1);
 
@@ -42,12 +47,22 @@ describe('backup on the More screen', () => {
     expect(await db.photos.count()).toBe(1);
   });
 
+  it('does not count a backup the person cancelled in the share sheet', async () => {
+    shareAnswer = false;
+    const user = userEvent.setup();
+    renderApp('/more');
+    await user.click(await screen.findByRole('button', { name: 'Back up now' }));
+    expect(await screen.findByText('The backup wasn’t saved.')).toHaveAttribute('role', 'status');
+    expect(screen.getByText('No backup yet')).toBeInTheDocument();
+    shareAnswer = true;
+  });
+
   it('refuses a file that is not a backup and changes nothing', async () => {
     await createOrchid({ ...emptyOrchidInput(), name: 'Untouched' });
     const user = userEvent.setup();
     renderApp('/more');
     await user.upload(fileInput(), new File(['just text'], 'notes.zip', { type: 'application/zip' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('isn’t an Orchids for Yana backup. Nothing was changed.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('isn’t a Fleuriyana backup. Nothing was changed.');
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     expect(await db.orchids.count()).toBe(1);
   });
@@ -58,7 +73,7 @@ describe('backup on the More screen', () => {
     const user = userEvent.setup();
     renderApp('/more');
     await user.click(await screen.findByRole('button', { name: 'Back up now' }));
-    await screen.findByRole('status');
+    await screen.findByText(/^Saved /);
     await createOrchid({ ...emptyOrchidInput(), name: 'Added later' });
 
     await user.upload(fileInput(), await asFile(saved[0]!.blob, 'b.zip'));
