@@ -1,0 +1,86 @@
+/*
+ * Theme tokens. Light is the default; dark overrides under [data-theme="dark"].
+ * Every color in the app must come from a token here — never a hardcoded hex in a
+ * component, or that component gets stuck in one theme.
+ *
+ * "-fill" tokens are backgrounds that carry white text; "-text" tokens are the same
+ * hue tuned to stay readable as text on --bg / --surface in that theme.
+ */
+:root {
+  --bg: #fbf7fa;
+  --surface: #ffffff;
+  --surface-2: #f1e9f3;
+  --border: #eadfee;
+  --border-strong: #dccde3;
+  --text: #2a1630;
+  --text-muted: #6e5a72;
+
+  --primary-fill: #5b2380;
+  --primary-text: #5b2380;
+  --primary-soft: #efe5f6;
+
+  --accent-fill: #c2185b;
+  --accent-text: #c2185b;
+  --accent-soft: #fce4ef;
+  --accent-soft-text: #a3134d;
+
+  --water-text: #2f5d8c;
+  --water-soft: #e6eef8;
+  --rest-text: #8a5a2b;
+  --rest-soft: #f3ece4;
+
+  --on-fill: #ffffff;
+  --hero-bg: #5b2380;
+  --hero-muted: #e9d5f5;
+  --nav-bg: #ffffff;
+  --danger-fill: #b42318;
+  --danger-text: #b42318;
+  --photo-bg: #e8d7f1;
+  --photo-icon: #7b3fa3;
+  --overlay: rgba(42, 22, 48, 0.62);
+  --backdrop: rgba(21, 13, 25, 0.5);
+
+  --radius: 18px;
+  --radius-sm: 14px;
+  --nav-h: 72px;
+  --font: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #150d19;
+  --surface: #21152a;
+  --surface-2: #2a1c33;
+  --border: #33233d;
+  --border-strong: #46334f;
+  --text: #f4eaf7;
+  --text-muted: #b8a5bf;
+
+  --primary-fill: #7b3fa3;
+  --primary-text: #d4b3ec;
+  --primary-soft: #34204a;
+
+  --accent-fill: #d81b60;
+  --accent-text: #f48fb1;
+  --accent-soft: #3d1729;
+  --accent-soft-text: #f48fb1;
+
+  --water-text: #9cc3ea;
+  --water-soft: #182a3d;
+  --rest-text: #e0b98a;
+  --rest-soft: #33261a;
+
+  --on-fill: #ffffff;
+  --hero-bg: #3e1858;
+  --hero-muted: #e9d5f5;
+  --nav-bg: #1c1222;
+  --danger-fill: #d92d20;
+  --danger-text: #fda29b;
+  --photo-bg: #3a2150;
+  --photo-icon: #c9a6e0;
+  --overlay: rgba(10, 6, 12, 0.62);
+  --backdrop: rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
